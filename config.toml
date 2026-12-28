@@ -1,0 +1,27 @@
+enable-module-update = true
+remove-rv-integrations-checks = false
+parallel-jobs = 1
+
+[Gmail-Morphe]
+app-name = "Gmail"
+archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.gm"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/gmail"
+patches-source = "bearinmindcat/morphe-patches"
+cli-source = "MorpheApp/morphe-cli"
+rv-brand = "Morphe"
+build-mode = "apk"
+arch = "all"
+version = "2026.11.02.1012472355.Release"
+included-patches = "'Add microG-RE support'"
+
+[Antigravity-Morphe]
+app-name = "Antigravity"
+archive-dlurl = "https://archive.org/download/jhc-apks/apks/com.google.android.apps.antigravity"
+apkmirror-dlurl = "https://www.apkmirror.com/apk/google-inc/google-antigravity"
+patches-source = "ryuya0124/antigravity-microg-patches"
+cli-source = "MorpheApp/morphe-cli"
+rv-brand = "Morphe"
+build-mode = "apk"
+arch = "arm64-v8a"
+version = "2026.12.18.1048586977"
+included-patches = "'Antigravity microG support'"

@@ -167,10 +167,10 @@ jobs:
           *▼ Download Links:*
           ${MODULES}${APKS}
 
-          *By @peternoz*
+          *By @gramnaters*
 
-          *🌟 Check out my builder source:*
-          https://github.com/peternmuller/revanced-morphe-builder
+          *Source:*
+          https://github.com/gramnaters/ExtraApp
           "
           echo "'$MSG'"
           MSG=${MSG:0:9450}

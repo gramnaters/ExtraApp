@@ -836,8 +836,12 @@ patch_apk() {
 		known_patches=$(reseam_bundle_json "$cli_jar" "$patches_jar" | jq -r '.patches[] | select(.hidden | not) | .name')
 		cmd+=" $(reseam_args "$patcher_args" "$known_patches")"
 	else
-		cmd="java -jar '$cli_jar' patch '$stock_input' -o '$patched_apk' -p '$patches_jar' --keystore=ks.keystore \
---keystore-entry-password=123456789 --keystore-password=123456789 --signer=jhc --keystore-entry-alias=jhc -t '$tmp_files' $patcher_args"
+		local ks_file="${KEYSTORE_FILE:-ks.keystore}"
+		local ks_pass="${KEYSTORE_PASSWORD:-123456789}"
+		local ks_alias="${KEYSTORE_ALIAS:-jhc}"
+		local ks_entry_pass="${KEYSTORE_ENTRY_PASSWORD:-$ks_pass}"
+		cmd="java -jar '$cli_jar' patch '$stock_input' -o '$patched_apk' -p '$patches_jar' --keystore='$ks_file' \
+--keystore-entry-password='$ks_entry_pass' --keystore-password='$ks_pass' --signer='$ks_alias' --keystore-entry-alias='$ks_alias' -t '$tmp_files' $patcher_args"
 
 		# TODO: remove this later
 		local cli_name

@@ -53,12 +53,28 @@ jobs:
           if [ "${LAST_BUMP:-0}" -gt "$TAG" ]; then TAG=$LAST_BUMP; fi
           echo "NEXT_VER_CODE=$((TAG + 1))" >> "$GITHUB_OUTPUT"
 
+      - name: Decode custom keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            mkdir -p temp
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > temp/custom.p12
+            echo "KEYSTORE_FILE=temp/custom.p12" >> "$GITHUB_ENV"
+            echo "Using custom signing keystore from secrets."
+          else
+            echo "No KEYSTORE_BASE64 secret set; using default ks.keystore."
+          fi
+
       - name: Build modules/APKs
         run: if [ -f "config.json" ]; then ./build.sh config.json; else ./build.sh config.toml; fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           NEXT_VER_CODE: ${{ steps.next_ver_code.outputs.NEXT_VER_CODE }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+          KEYSTORE_ENTRY_PASSWORD: ${{ secrets.KEYSTORE_ENTRY_PASSWORD }}
 
       - name: Get output
         id: get_output

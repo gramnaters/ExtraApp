@@ -17,11 +17,11 @@ You can also bulk-import all three apps in Obtainium using [`obtainium-config.js
 ## Usage
 
 * Customize [`config.toml`](./config.toml) (see [`CONFIG.md`](./CONFIG.md))
-* Add `direct-dlurl` links pointing to your unmodified stock Gmail and Antigravity APKs (for example, from a GitHub Release)
+* APKs are fetched automatically via [`scripts/download_apk.py`](./scripts/download_apk.py) using APKPure's official app API (`tapi.pureapk.com`, adapted from [`gramnaters/zeo`](https://github.com/gramnaters/zeo)) and merged with `REAndroid/APKEditor` — no Cloudflare bypass needed.
 * Run the build [workflow](../../actions/workflows/build.yml) or execute `./build.sh config.toml` locally
 * Grab your patched APKs from [releases](../../releases)
 
 ## Requirements
 
 * Install [Morphe MicroG-RE](https://github.com/MorpheApp/MicroG-RE/releases/latest) (`8.0+` recommended) for sign-in on non-root devices.
-* For local builds: `jq`, `zip`, `curl`, and Java (`21+`).
+* For local builds: `jq`, `zip`, `curl`, `python3`, and Java (`21+`).

@@ -5,7 +5,7 @@ CWD=$(pwd)
 TEMP_DIR="temp"
 BIN_DIR="bin"
 BUILD_DIR="build"
-DL_SRCS=("direct" "archive" "apkmirror")
+DL_SRCS=("apkpure" "direct" "archive" "apkmirror")
 
 if [ "${GH_TOKEN-}" ]; then GH_HEADER="Authorization: token ${GH_TOKEN}"; else GH_HEADER=; fi
 if [ "${GH_REPO-}" ]; then GITHUB_REPOSITORY="${GH_REPO}"; fi
@@ -773,6 +773,35 @@ dl_direct() {
 get_direct_vers() { cut -d- -f2 <<<"$__DIRECT_APKNAME__"; }
 get_direct_pkg_name() { cut -d- -f1 <<<"$__DIRECT_APKNAME__"; }
 get_direct_resp() { __DIRECT_APKNAME__=$(awk -F/ '{print $NF}' <<<"$1"); }
+
+# -------------------- apkpure (tapi.pureapk.com API, adapted from gramnaters/zeo) --------------------
+get_apkpure_resp() {
+	__APKPURE_PKG_NAME__="$1"
+	[ -n "$__APKPURE_PKG_NAME__" ] && [ -f "scripts/download_apk.py" ]
+}
+get_apkpure_pkg_name() { echo "$__APKPURE_PKG_NAME__"; }
+get_apkpure_vers() {
+	PACKAGE_NAME="$__APKPURE_PKG_NAME__" python3 -c '
+import json, os, urllib.request
+from scripts.download_apk import get_app_entries
+entries = get_app_entries(os.environ["PACKAGE_NAME"])
+seen = []
+for e in entries:
+    vn = (e.get("version_name") or "").strip()
+    if vn and vn not in seen:
+        seen.append(vn)
+        print(vn)
+'
+}
+dl_apkpure() {
+	local pkg=$1 version=$2 output=$3 arch=$4 _dpi=$5 _latest=$6
+	PACKAGE_NAME="$pkg" \
+	TARGET_VERSION="${version:-latest}" \
+	ARCH="${arch:-arm64-v8a}" \
+	OUTPUT="$output" \
+	APKEDITOR_JAR="${TEMP_DIR}/apkeditor.jar" \
+	python3 scripts/download_apk.py
+}
 # --------------------------------------------------
 
 patch_apk() {

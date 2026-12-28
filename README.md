@@ -17,7 +17,7 @@ You can also bulk-import all three apps in Obtainium using [`obtainium-config.js
 ## Usage
 
 * Customize [`config.toml`](./config.toml) (see [`CONFIG.md`](./CONFIG.md))
-* APKs are fetched automatically via [`scripts/download_apk.py`](./scripts/download_apk.py) using APKPure's official app API (`tapi.pureapk.com`, adapted from [`gramnaters/zeo`](https://github.com/gramnaters/zeo)) and merged with `REAndroid/APKEditor` — no Cloudflare bypass needed.
+* APKs are fetched automatically via [`scripts/download_apk.py`](./scripts/download_apk.py).
 * Run the build [workflow](../../actions/workflows/build.yml) or execute `./build.sh config.toml` locally
 * Grab your patched APKs from [releases](../../releases)
 
